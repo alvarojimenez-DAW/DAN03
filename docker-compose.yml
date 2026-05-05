@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    image: ${DOCKERHUB_USERNAME:-local}/book-api:latest
+    container_name: book-api-app
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-local-dev-secret-key}
+      DEBUG: ${DEBUG:-True}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,0.0.0.0}
+      DATABASE_ENGINE: django.db.backends.mysql
+      DATABASE_NAME: ${DATABASE_NAME:-book_api}
+      DATABASE_USER: ${DATABASE_USER:-book_user}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-book_password}
+      DATABASE_HOST: db
+      DATABASE_PORT: 3306
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    container_name: book-api-db
+    environment:
+      MYSQL_DATABASE: ${DATABASE_NAME:-book_api}
+      MYSQL_USER: ${DATABASE_USER:-book_user}
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD:-book_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_password}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
