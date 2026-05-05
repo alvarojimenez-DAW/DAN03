@@ -2,9 +2,9 @@
 
 ## Portada
 
-- Estudiant: Nom Cognom
-- Modul: Nom del modul
-- Professor/a: Nom del professor/a
+- Estudiant: Alvaro Jimenez Lillo
+- Modul: Desenvolupament al núvol
+- Professor: Carles Canals Gozálvez
 - Projecte: Book API
 - Data: 04/05/2026
 
